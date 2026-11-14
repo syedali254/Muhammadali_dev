@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project — Muhammad Ali</title>
+    <meta
+      name="description"
+      content="Project deep-dive — Muhammad Ali, Applied AI/LLM Engineer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="font-body">
+    <!-- ============ TOP BAR ============ -->
+    <nav
+      class="fixed top-6 left-1/2 -translate-x-1/2 z-[9990] flex items-center justify-between px-6 py-3 w-[90%] max-w-xl bg-white/5 backdrop-blur-xl border border-white/10 rounded-full"
+    >
+      <a
+        class="text-xs font-bold tracking-widest uppercase text-foreground hover:text-accent transition-colors"
+        href="./index.html"
+        data-cursor-hover
+        >&larr; Back to Portfolio</a
+      >
+      <a
+        href="./assets/resume.pdf"
+        download="MAli_Resume.pdf"
+        class="uppercase text-xs tracking-[0.2em] font-bold text-foreground hover:text-accent transition-colors"
+        data-cursor-hover
+        >Download CV</a
+      >
+    </nav>
+
+    <!-- ============ PROJECT HERO ============ -->
+    <header class="w-full px-6 pt-40 pb-16 relative overflow-hidden">
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="
+          background: radial-gradient(
+            ellipse at 50% 0%,
+            var(--p-glow, rgba(59, 130, 246, 0.12)) 0%,
+            transparent 60%
+          );
+        "
+      ></div>
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center gap-4">
+          <span
+            id="pTag"
+            class="text-xs font-bold tracking-[0.2em] uppercase"
+          ></span>
+          <span
+            id="pYear"
+            class="text-xs font-mono uppercase tracking-widest text-foreground/50"
+          ></span>
+        </div>
+        <h1
+          id="pTitle"
+          class="text-4xl md:text-6xl lg:text-7xl font-display font-bold uppercase tracking-tighter leading-[0.95]"
+        ></h1>
+        <p
+          id="pSummary"
+          class="text-base md:text-xl text-foreground/75 leading-relaxed max-w-3xl mt-2"
+        ></p>
+        <div id="pChips" class="flex flex-wrap gap-2 mt-2"></div>
+        <div class="flex flex-wrap items-center gap-4 mt-6">
+          <a
+            id="pGithub"
+            href="https://github.com/syedali254"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between px-8 py-4 rounded-full bg-foreground text-background font-bold uppercase tracking-widest text-xs hover:bg-foreground/90 transition-colors"
+            data-cursor-hover
+          >
+            <span>View on GitHub</span>
+            <span
+              class="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center ml-4 group-hover:translate-x-1 transition-transform"
+              >&#8599;</span
+            >
+          </a>
+          <a
+            href="./index.html#works"
+            class="px-8 py-4 rounded-full border border-foreground/20 font-bold uppercase tracking-widest text-xs hover:border-foreground transition-colors"
+            data-cursor-hover
+            >&larr; All Works</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ BANNER ============ -->
+    <section class="w-full px-6 pb-8">
+      <div
+        class="max-w-6xl mx-auto rounded-[2rem] overflow-hidden border border-white/10 bg-[#0a0a0a]"
+      >
+        <img
+          id="pImage"
+          src="./assets/projects/clinical-triage.svg"
+          alt="Project visual"
+          class="w-full object-cover"
+        />
+      </div>
+    </section>
+
+    <!-- ============ DETAILS ============ -->
+    <section class="w-full px-6 py-20">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- problem -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <h2
+            class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
+          >
+            The Problem
+          </h2>
+          <p
+            id="pProblem"
+            class="text-lg md:text-xl font-medium text-foreground/80 leading-relaxed"
+          ></p>
+        </div>
+
+        <!-- what it does -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <h2
+            class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
+          >
+            What It Does
+          </h2>
+          <ul id="pWhat" class="flex flex-col gap-4"></ul>
+        </div>
+      </div>
+
+      <!-- stack + highlights -->
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 mt-24">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <h2
+            class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
+          >
+            Tech Stack
+          </h2>
+          <div id="pStack" class="flex flex-col gap-5"></div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <h2
+            class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
+          >
+            Highlights
+          </h2>
+          <ul id="pHighlights" class="flex flex-col gap-4"></ul>
+        </div>
+      </div>
+
+      <!-- cta -->
+      <div class="max-w-6xl mx-auto mt-24 pt-10 border-t border-white/10">
+        <p
+          class="text-3xl md:text-5xl font-display font-bold uppercase tracking-tighter"
+        >
+          Like this build?
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a
+            href="./index.html#contact"
+            class="px-8 py-4 rounded-full bg-foreground text-background font-bold uppercase tracking-widest text-xs hover:bg-foreground/90 transition-colors"
+            data-cursor-hover
+            >Get in Touch</a
+          >
+          <a
+            href="./assets/resume.pdf"
+            download="MAli_Resume.pdf"
+            class="px-8 py-4 rounded-full border border-foreground/20 font-bold uppercase tracking-widest text-xs hover:border-foreground transition-colors"
+            data-cursor-hover
+            >Download CV</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer
+      class="w-full bg-[#050505] px-6 py-10 border-t border-white/5 text-[11px] font-mono uppercase tracking-widest text-foreground/40 flex flex-col md:flex-row items-center justify-between gap-4"
+    >
+      <span>&copy; <span id="pCopyrightYear">2026</span> Muhammad Ali</span>
+      <a href="./index.html" class="hover:text-accent transition-colors" data-cursor-hover
+        >muhammad ali &mdash; applied ai/llm engineer</a
+      >
+    </footer>
+
+    <script>
+      /* ================= project data ================= */
+      const PROFILE = 'https://github.com/syedali254';
+      const PROJECTS = {
+        seeflow: {
+          title: 'SeeFlow — AI Automation Consultant',
+          tag: 'AI Automation — FYP',
+          tagColor: '#eab308',
+          year: '2026',
+          image: './assets/projects/fyp-automation.svg',
+          github: PROFILE,
+          summary:
+            'Upload a screen recording of a manual task and SeeFlow turns it into a working n8n automation — no engineering or n8n knowledge required. An agentic gap-finder also tells small businesses which workflows they should be automating but aren\u2019t.',
+          problem:
+            'Small businesses drown in repetitive manual work. Automation platforms like n8n are powerful but demand technical knowledge they don\u2019t have, and hiring automation engineers is expensive — so most automation opportunities are never touched.',
+          what: [
+            'Analyze a screen recording: vision models extract the actions, steps, and decision points a person performs.',
+            'Generate workflow logic and deploy a working n8n automation from it, end to end.',
+            'An agentic gap-finder scans a business\u2019s existing workflows and recommends concrete, actionable automation opportunities.',
+            'Targets SMBs replacing manual repetitive work without hiring automation engineers.',
+          ],
+          stack: [
+            { group: 'AI / Agents', items: 'LLMs, Computer Vision, MCP, agentic gap analysis' },
+            { group: 'Automation', items: 'n8n workflow generation and deployment' },
+            { group: 'Frontend', items: 'React, Next.js' },
+            { group: 'Backend', items: 'Python' },
+          ],
+          highlights: [
+            'From screen recording to deployed automation in one flow.',
+            'Zero n8n knowledge required from the user.',
+            'Proactive gap-finding, not just task replay.',
+          ],
+        },
+        revops: {
+          title: 'RevOps — B2B Lead Engine',
+          tag: 'B2B Lead Engine — Agents',
+          tagColor: '#f97316',
+          year: '2026',
+          image: './assets/projects/revops.svg',
+          github: PROFILE,
+          summary:
+            'A sales intelligence platform that discovers real companies from live sources, stores every fact with its source URL and timestamp as verifiable proof, and prepares personalized outreach — with a human review step before anything reaches a customer.',
+          problem:
+            'Most B2B outreach is built on stale lists and guesswork. Facts about companies have no provenance, so outreach can embarrass a sales team the moment a claim is wrong or out of date.',
+          what: [
+            'Discovers real companies from live sources: Hacker News, RemoteOK, Tavily, and Exa.',
+            'Stores every fact with its source URL and timestamp — every claim is verifiable proof, not a hallucination.',
+            'Builds a research profile on each company and decision maker, then prepares personalized outreach.',
+            'LangGraph workflow with human-in-the-loop review: uncertain records route to manual approval before any outreach is sent.',
+            'React + TypeScript dashboard with live workflow runs, evidence records, and connector health.',
+          ],
+          stack: [
+            { group: 'Agents', items: 'LangGraph stateful workflow, human-in-the-loop routing' },
+            { group: 'Backend', items: 'Python, FastAPI' },
+            { group: 'Data sources', items: 'Hacker News, RemoteOK, Tavily, Exa' },
+            { group: 'Frontend', items: 'React, TypeScript' },
+          ],
+          highlights: [
+            'Every stored fact carries a source URL and timestamp.',
+            'Uncertain records are escalated to humans automatically.',
+            'Live dashboard for runs, evidence, and connector health.',
+          ],
+        },
+        'smart-recruiter': {
+          title: 'Smart Recruiter',
+          tag: 'Voice AI — Recruiting',
+          tagColor: '#ec4899',
+          year: '2025',
+          image: './assets/projects/smart-recruiter.svg',
+          github: PROFILE,
+          summary:
+            'An AI-powered recruitment platform with voice-based interviews: candidates speak their answers, and the system conducts, evaluates, and scores the interview autonomously — after an agentic RAG pipeline shortlists the right candidates.',
+          problem:
+            'Screening candidates manually is slow, inconsistent, and doesn\u2019t scale. Recruiters spend hours ranking applications and running first-round interviews that follow the same script every time.',
+          what: [
+            'Agentic RAG ranking pipeline scores candidates against job requirements before any interview is booked.',
+            'Shortlisted candidates move to an autonomous voice interview stage — they speak their responses naturally.',
+            'The system conducts the interview: asks follow-ups, listens via STT, and speaks via TTS.',
+            'Every interview is evaluated and scored autonomously for consistency across candidates.',
+          ],
+          stack: [
+            { group: 'Voice', items: 'LiveKit (real-time audio), Gemini Live, STT / TTS' },
+            { group: 'AI / Ranking', items: 'LangChain, agentic RAG pipeline' },
+            { group: 'Backend', items: 'Django' },
+          ],
+          highlights: [
+            'Fully autonomous voice interviews, not transcripts.',
+            'Ranking before interviewing — recruiter time goes only to shortlisted candidates.',
+            'Consistent, scored evaluation for every candidate.',
+          ],
+        },
+        'clinical-triage': {
+          title: 'Multi-Agent Clinical Triage',
+          tag: 'Multi-Agent — Healthcare',
+          tagColor: '#3b82f6',
+          year: '2025',
+          image: './assets/projects/clinical-triage.svg',
+          github: PROFILE,
+          summary:
+            'A 9-agent pipeline that combines radiological screening, vital-sign deterioration detection, and FAISS-backed RAG clinical reasoning — reaching 89.97% triage accuracy on 70,000+ patient records, above the 78% inter-nurse agreement baseline.',
+          problem:
+            'Triage decisions decide who gets seen first, yet human agreement between nurses sits around 78%. Imaging, vitals, and clinical notes are assessed separately instead of as one picture.',
+          what: [
+            'Radiological screening agent analyzes chest imaging (DenseNet-121).',
+            'Vital-sign deterioration detection with machine learning flags at-risk patients early.',
+            'FAISS-backed RAG agent retrieves clinical guidelines and reasons over them.',
+            'Nine specialized agents coordinate through LangGraph into one triage classification.',
+          ],
+          stack: [
+            { group: 'Agents', items: 'LangGraph (9-agent pipeline)' },
+            { group: 'ML', items: 'XGBoost, DenseNet-121' },
+            { group: 'Retrieval', items: 'FAISS vector search, RAG' },
+          ],
+          highlights: [
+            '89.97% triage accuracy on 70,000+ patient records.',
+            'Beats the 78% inter-nurse agreement baseline.',
+            'Combines imaging, vitals, and clinical reasoning in one system.',
+          ],
+        },
+        pneumonia: {
+          title: 'Multimodal Pneumonia Assessment',
+          tag: 'Computer Vision — Clinical',
+          tagColor: '#dc2626',
+          year: '2025',
+          image: './assets/projects/pneumonia.svg',
+          github: PROFILE,
+          summary:
+            'A three-module clinical risk system: fine-tuned BioBERT reads symptoms, DenseNet-121 reads pediatric X-rays with Grad-CAM explainability, and PSI/PRS scoring keeps medical uncertainty explicit.',
+          problem:
+            'Pediatric pneumonia assessment can\u2019t rely on imaging alone — symptoms, imaging, and the model\u2019s own uncertainty all need to reach the clinician in one trustworthy view.',
+          what: [
+            'Fine-tuned BioBERT models symptom text for structured clinical signals.',
+            'DenseNet-121 classifies pediatric chest X-rays, with Grad-CAM highlighting the regions behind each decision.',
+            'PSI/PRS scoring translates model output into risk levels with explicit uncertainty.',
+            'Built for clinician review — explainability is a feature, not an afterthought.',
+          ],
+          stack: [
+            { group: 'ML', items: 'PyTorch, DenseNet-121, fine-tuning' },
+            { group: 'NLP', items: 'BioBERT' },
+            { group: 'Explainability', items: 'Grad-CAM, PSI / PRS scoring' },
+            { group: 'Imaging', items: 'TorchXRayVision' },
+          ],
+          highlights: [
+            'Three independent modalities fused into one risk view.',
+            'Grad-CAM heatmaps make every X-ray decision auditable.',
+            'Uncertainty-aware scoring instead of false confidence.',
+          ],
+        },
+        decisionops: {
+          title: 'DecisionOps — Structured Decision Engine',
+          tag: 'AI Systems — Cost Optimization',
+          tagColor: '#06b6d4',
+          year: '2026',
+          image: './assets/projects/decision-ops.svg',
+          github: PROFILE,
+          summary:
+            'A confidence-routed decision engine: high-confidence decisions auto-proceed, mid-range ones escalate to an LLM, low-confidence ones go to a human — cutting cost from $4.20 to $0.38 per 1k messages while improving accuracy to 94%.',
+          problem:
+            'Calling a frontier LLM on every request is expensive, and pure LLM reasoning is inconsistent on structured decisions. Most pipelines pay frontier prices for decisions a smaller, typed model could make confidently.',
+          what: [
+            'Built on Jev — a typed, structured model with zero hallucination risk — as the first hop for every decision.',
+            'Confidence > 0.93 auto-proceeds; mid-range escalates to Groq; low confidence goes to human review.',
+            'Benchmarked three pipelines: Jev alone hit 91% vs Groq\u2019s 81%; hybrid reached 94% while calling Groq only 20% of the time.',
+            'Full observability layer logs every request with confidence score, route, latency, and model called.',
+            'Live dashboard with version comparison and regression tracking.',
+          ],
+          stack: [
+            { group: 'Models', items: 'Jev (typed structured model), Groq' },
+            { group: 'Backend', items: 'Python' },
+            { group: 'Observability', items: 'Request-level logging, live dashboard, regression tracking' },
+          ],
+          highlights: [
+            '94% accuracy vs 81% LLM-only — at 20% of the LLM calls.',
+            'Cost per 1k messages: $4.20 → $0.38.',
+            'Every decision is logged, routed, and comparable across versions.',
+          ],
+        },
+        'kernel-module': {
+          title: 'Linux Kernel Module — execve Hook',
+          tag: 'Systems — Kernel Security',
+          tagColor: '#6366f1',
+          year: '2025',
+          image: './assets/projects/kernel-module.svg',
+          github: 'https://github.com/syedali254/Loadable-Kernel-Module-Linux',
+          summary:
+            'A Linux security module that sits at the kernel level and silently intercepts every program execution on the system — blocking dangerous tools like nmap, netcat, and wireshark for regular users while allowing root to pass through.',
+          problem:
+            'On shared systems, any regular user can run reconnaissance and exploitation tools — nmap, netcat, wireshark — unless an admin notices and removes them. Userspace blacklists are trivial to bypass; enforcement belongs in the kernel.',
+          what: [
+            'A loadable kernel module hooks the execve path so every program launch is intercepted before it runs.',
+            'Decides per-execution: dangerous tools are silently blocked for regular users, while root passes through untouched.',
+            'Resolves symbols dynamically, so it works on modern kernels where static syscall tables are no longer viable.',
+            'Demonstrates low-level systems depth: kernel module development, syscall hooking, and ftrace / kprobes.',
+          ],
+          stack: [
+            { group: 'Language', items: 'C' },
+            { group: 'Kernel', items: 'Linux Kernel Module (LKM), execve hooking' },
+            { group: 'Tracing', items: 'ftrace, kprobes' },
+            { group: 'Concepts', items: 'Syscall interception, dynamic symbol resolution' },
+          ],
+          highlights: [
+            'Enforcement at the kernel level — not a userspace blacklist.',
+            'Silently blocks nmap, netcat, and wireshark for regular users.',
+            'Root passthrough keeps admin workflows intact.',
+          ],
+        },
+        aerocheck: {
+          title: 'AeroCheck — Fake Screenshot Detector',
+          tag: 'Forensics — ML',
+          tagColor: '#22c55e',
+          year: '2025',
+          image: './assets/projects/aerocheck.svg',
+          github: PROFILE,
+          summary:
+            '94.2% accuracy detecting fraudulent Easypaisa transaction screenshots using 108 forensic image features — Error Level Analysis, Local Binary Patterns, and DCT frequency analysis — with a Gemini Pro verification layer for ambiguous cases.',
+          problem:
+            'Fake payment screenshots are used to defraud merchants at scale. To the human eye a doctored screenshot is indistinguishable from a real one, and manual review doesn\u2019t scale.',
+          what: [
+            'Extracts 108 forensic image features from every screenshot: Error Level Analysis (ELA), Local Binary Patterns (LBP), and DCT frequency analysis.',
+            'XGBoost classifier learns the difference between genuine and doctored screenshots.',
+            'Gemini Pro acts as a second-pass verification layer on ambiguous cases, reducing false positives.',
+            'Built specifically for Easypaisa transaction screenshots, tuned on real-world fraud patterns.',
+          ],
+          stack: [
+            { group: 'Forensics', items: 'ELA, LBP, DCT frequency analysis (OpenCV)' },
+            { group: 'ML', items: 'XGBoost, 108 engineered features' },
+            { group: 'Verification', items: 'Gemini Pro second-pass' },
+          ],
+          highlights: [
+            '94.2% detection accuracy.',
+            '108 forensic features instead of raw pixels.',
+            'Two-stage design: ML first, LLM only when uncertain.',
+          ],
+        },
+        sentix: {
+          title: 'Sentix.AI — Product Intelligence',
+          tag: 'NLP — Analytics',
+          tagColor: '#a855f7',
+          year: '2025',
+          image: './assets/projects/sentix.svg',
+          github: PROFILE,
+          summary:
+            'A multi-agent pipeline that cross-checks reviewer claims in YouTube videos against real user sentiment in the comments — producing a weighted sentiment score with Strengths / Weaknesses tags and exportable executive reports.',
+          problem:
+            'Product review videos make confident claims, but comment sections often disagree. Buyers have no systematic way to check whether a reviewer\u2019s verdict matches what actual users report.',
+          what: [
+            'Cross-checks reviewer claims in YouTube videos against real user sentiment in the comments.',
+            'Produces a weighted sentiment score with Strengths / Weaknesses tags per product.',
+            'An AI-driven alternatives agent maps user pain points to competitor products.',
+            'Exportable PDF executive reports for quick decision-making.',
+            'Live data via the YouTube Data API v3 and Reddit.',
+          ],
+          stack: [
+            { group: 'Agents', items: 'LangGraph multi-agent pipeline, Gemini' },
+            { group: 'Backend', items: 'Python, Django' },
+            { group: 'Data', items: 'YouTube Data API v3, Reddit' },
+            { group: 'Frontend', items: 'Bootstrap 5, PDF report export' },
+          ],
+          highlights: [
+            'Claims vs. actual user sentiment — not just sentiment alone.',
+            'Maps pain points directly to competitor alternatives.',
+            'Executive-ready PDF output.',
+          ],
+        },
+      };
+
+      /* ================= render ================= */
+      (function () {
+        const slug = new URLSearchParams(location.search).get('p');
+        const p = PROJECTS[slug];
+
+        if (!p) {
+          document.querySelector('header .max-w-6xl').innerHTML =
+            '<h1 class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter">Project not found</h1>' +
+            '<p class="text-foreground/70 mt-4">That project doesn\u2019t exist. Head back to the portfolio to browse all works.</p>';
+          document.title = 'Not found — Muhammad Ali';
+          return;
+        }
+
+        document.title = p.title + ' — Muhammad Ali';
+
+        const tag = document.getElementById('pTag');
+        tag.textContent = p.tag;
+        tag.style.color = p.tagColor;
+
+        document.getElementById('pYear').textContent = p.year;
+        document.getElementById('pTitle').textContent = p.title;
+        document.getElementById('pSummary').textContent = p.summary;
+        document.getElementById('pProblem').textContent = p.problem;
+        document.getElementById('pGithub').href = p.github;
+        document.getElementById('pImage').src = p.image;
+        document.getElementById('pImage').alt = p.title;
+
+        document.querySelector('header').style.setProperty(
+          '--p-glow',
+          p.tagColor + '22'
+        );
+
+        document.getElementById('pChips').innerHTML = p.stack
+          .flatMap((s) => s.items.split(',').map((i) => i.trim()))
+          .map(
+            (i) =>
+              '<span class="cap-tag">' + i.replace(/</g, '&lt;') + '</span>'
+          )
+          .join('');
+
+        document.getElementById('pWhat').innerHTML = p.what
+          .map(
+            (item) =>
+              '<li class="flex gap-3 text-foreground/75 leading-relaxed"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background:' +
+              p.tagColor +
+              '"></span><span>' +
+              item +
+              '</span></li>'
+          )
+          .join('');
+
+        document.getElementById('pStack').innerHTML = p.stack
+          .map(
+            (s) =>
+              '<div class="rounded-2xl bg-white/5 border border-white/10 p-5"><div class="text-[10px] font-mono uppercase tracking-widest text-foreground/50 mb-2">' +
+              s.group +
+              '</div><div class="text-foreground/80 font-medium text-sm leading-relaxed">' +
+              s.items +
+              '</div></div>'
+          )
+          .join('');
+
+        document.getElementById('pHighlights').innerHTML = p.highlights
+          .map(
+            (item) =>
+              '<li class="flex gap-3 items-start rounded-2xl bg-white/5 border border-white/10 p-5"><span class="font-display font-bold" style="color:' +
+              p.tagColor +
+              '">&#10003;</span><span class="text-foreground/80 leading-relaxed">' +
+              item +
+              '</span></li>'
+          )
+          .join('');
+
+        document.getElementById('pCopyrightYear').textContent =
+          new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
