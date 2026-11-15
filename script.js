@@ -8,10 +8,16 @@ addEventListener('error', (e) => window.__errs.push(String(e.message)));
 
   let mx = innerWidth / 2, my = innerHeight / 2;
   let rx = mx, ry = my;
+  let shown = false;
 
   addEventListener('mousemove', (e) => {
     mx = e.clientX;
     my = e.clientY;
+    if (!shown) {
+      shown = true;
+      dot.style.opacity = 1;
+      ring.style.opacity = 1;
+    }
     dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
   });
 

@@ -58,6 +58,7 @@
   border-radius: 9999px;
   transform: translate(-50%, -50%);
   will-change: transform;
+  opacity: 0;
 }
 .cursor-dot {
   width: 6px;
@@ -76,6 +77,27 @@
   height: 64px;
   background: rgba(59, 130, 246, 0.15);
   border-color: var(--accent);
+}
+
+/* ---------------- navbar links ---------------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 1px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 @media (hover: none), (pointer: coarse) {
   .cursor-dot,
