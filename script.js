@@ -121,10 +121,17 @@ addEventListener('error', (e) => window.__errs.push(String(e.message)));
     io.observe(el);
   });
 
-  // headline lines
+  // headline lines — the line itself is translated 110% inside an
+  // overflow-hidden wrapper, so it never intersects while hidden. Observe
+  // the wrapper instead; CSS reveals the line via `.in-view .char-line`.
   document.querySelectorAll('.char-line').forEach((el, i) => {
     el.style.transitionDelay = 0.12 * i + 's';
-    io.observe(el);
+    const wrapper =
+      el.parentElement &&
+      getComputedStyle(el.parentElement).overflow === 'hidden'
+        ? el.parentElement
+        : el;
+    io.observe(wrapper);
   });
 
   // skill chart bars container
