@@ -239,6 +239,7 @@
               <button
                 id="showreelBtn"
                 type="button"
+                data-showreel
                 class="group flex items-center gap-3 px-8 py-4 rounded-full border border-foreground/20 text-foreground font-bold uppercase tracking-widest text-xs md:text-sm hover:border-foreground transition-colors duration-500"
                 data-cursor-hover
               >
@@ -684,6 +685,73 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ SHOWREEL ============ -->
+    <section
+      id="showreel"
+      class="w-full bg-background relative z-20 py-24 px-6 border-t border-white/10"
+    >
+      <div class="max-w-6xl mx-auto flex flex-col gap-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div class="flex flex-col gap-4 fade-up">
+            <span class="text-accent text-xs font-bold tracking-[0.2em] uppercase"
+              >Showreel &middot; 38 Seconds</span
+            >
+            <h2
+              class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter leading-[0.95]"
+            >
+              Portfolio in Motion
+            </h2>
+            <p
+              class="text-base md:text-lg text-foreground/70 max-w-xl leading-relaxed"
+            >
+              The whole story &mdash; the systems, the projects, and how I
+              build &mdash; in one short film.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-showreel
+            class="group flex items-center gap-3 px-6 py-4 rounded-full bg-foreground text-background font-bold uppercase tracking-widest text-xs hover:bg-foreground/90 transition-colors shrink-0"
+            data-cursor-hover
+          >
+            <span
+              class="w-6 h-6 rounded-full bg-background/10 flex items-center justify-center text-[9px] pl-0.5 group-hover:scale-110 transition-transform"
+              >&#9654;</span
+            >
+            Play Showreel
+          </button>
+        </div>
+
+        <button
+          type="button"
+          data-showreel
+          aria-label="Play portfolio showreel"
+          class="group relative block w-full rounded-[2rem] overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-2xl fade-up"
+          data-cursor-hover
+        >
+          <img
+            src="./assets/videos/showreel-poster.jpg"
+            alt="Portfolio showreel preview"
+            class="w-full aspect-video object-cover"
+            loading="lazy"
+          />
+          <span
+            class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors duration-500"
+          ></span>
+          <span class="absolute inset-0 flex items-center justify-center">
+            <span
+              class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-foreground/90 text-background flex items-center justify-center text-2xl md:text-3xl pl-1 group-hover:scale-110 transition-transform duration-500"
+              >&#9654;</span
+            >
+          </span>
+          <span
+            class="absolute bottom-4 left-5 md:bottom-6 md:left-8 text-[10px] font-mono uppercase tracking-[0.25em] text-foreground/70"
+            >38s &middot; sound on</span
+          >
+        </button>
       </div>
     </section>
 

@@ -306,10 +306,10 @@ document.getElementById('year') && (document.getElementById('year').textContent 
 /* ================= showreel lightbox ================= */
 (function () {
   const modal = document.getElementById('showreelModal');
-  const openBtn = document.getElementById('showreelBtn');
+  const triggers = document.querySelectorAll('[data-showreel]');
   const closeBtn = document.getElementById('showreelClose');
   const video = document.getElementById('showreelVideo');
-  if (!modal || !openBtn || !video) return;
+  if (!modal || !triggers.length || !video) return;
 
   const open = () => {
     modal.classList.remove('hidden');
@@ -328,7 +328,7 @@ document.getElementById('year') && (document.getElementById('year').textContent 
     document.body.style.overflow = '';
   };
 
-  openBtn.addEventListener('click', open);
+  triggers.forEach((btn) => btn.addEventListener('click', open));
   closeBtn && closeBtn.addEventListener('click', close);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) close();
