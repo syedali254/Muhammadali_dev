@@ -200,6 +200,8 @@
           tagColor: '#eab308',
           year: '2026',
           image: './assets/projects/fyp-automation.svg',
+          video: './assets/videos/seeflow-demo.mp4',
+          poster: './assets/videos/seeflow-poster.jpg',
           github: PROFILE,
           summary:
             'Upload a screen recording of a manual task and SeeFlow turns it into a working n8n automation — no engineering or n8n knowledge required. An agentic gap-finder also tells small businesses which workflows they should be automating but aren\u2019t.',
@@ -480,8 +482,21 @@
         document.getElementById('pSummary').textContent = p.summary;
         document.getElementById('pProblem').textContent = p.problem;
         document.getElementById('pGithub').href = p.github;
-        document.getElementById('pImage').src = p.image;
-        document.getElementById('pImage').alt = p.title;
+
+        const banner = document.getElementById('pImage');
+        if (p.video) {
+          const v = document.createElement('video');
+          v.src = p.video;
+          v.poster = p.poster || '';
+          v.controls = true;
+          v.preload = 'none';
+          v.playsInline = true;
+          v.className = 'w-full aspect-video bg-black';
+          banner.replaceWith(v);
+        } else {
+          banner.src = p.image;
+          banner.alt = p.title;
+        }
 
         document.querySelector('header').style.setProperty(
           '--p-glow',

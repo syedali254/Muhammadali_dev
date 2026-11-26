@@ -287,6 +287,57 @@ document.querySelectorAll('[data-chips]').forEach((wrap) => {
 /* ================= year ================= */
 document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
 
+/* ================= lazy video: SeeFlow flagship ================= */
+(function () {
+  const btn = document.getElementById('seeflowPlay');
+  const video = document.getElementById('seeflowVideo');
+  if (!btn || !video) return;
+  btn.addEventListener('click', () => {
+    if (!video.src) {
+      video.src = './assets/videos/seeflow-demo.mp4';
+      video.load();
+    }
+    btn.classList.add('hidden');
+    video.classList.remove('hidden');
+    video.play().catch(() => {});
+  });
+})();
+
+/* ================= showreel lightbox ================= */
+(function () {
+  const modal = document.getElementById('showreelModal');
+  const openBtn = document.getElementById('showreelBtn');
+  const closeBtn = document.getElementById('showreelClose');
+  const video = document.getElementById('showreelVideo');
+  if (!modal || !openBtn || !video) return;
+
+  const open = () => {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    if (!video.src) {
+      video.src = './assets/videos/showreel.mp4';
+      video.load();
+    }
+    video.play().catch(() => {});
+  };
+  const close = () => {
+    video.pause();
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  openBtn.addEventListener('click', open);
+  closeBtn && closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+  });
+})();
+
 
 
 /* ================= static preview mode (?static=1) ================= */

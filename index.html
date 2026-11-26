@@ -236,6 +236,18 @@
                 data-cursor-hover
                 >Let's Talk</a
               >
+              <button
+                id="showreelBtn"
+                type="button"
+                class="group flex items-center gap-3 px-8 py-4 rounded-full border border-foreground/20 text-foreground font-bold uppercase tracking-widest text-xs md:text-sm hover:border-foreground transition-colors duration-500"
+                data-cursor-hover
+              >
+                <span
+                  class="w-6 h-6 rounded-full bg-accent text-background flex items-center justify-center text-[9px] group-hover:scale-110 transition-transform"
+                  >&#9654;</span
+                >
+                Watch Showreel
+              </button>
             </div>
           </div>
 
@@ -268,6 +280,98 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLAGSHIP BUILD ============ -->
+    <section id="flagship" class="w-full bg-background relative z-20 pt-24 px-6">
+      <div class="max-w-6xl mx-auto flex flex-col gap-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div class="flex flex-col gap-4 fade-up">
+            <span
+              class="text-accent text-xs font-bold tracking-[0.2em] uppercase"
+              >Flagship Build &middot; FYP 2026</span
+            >
+            <h2
+              class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter leading-[0.95]"
+            >
+              SeeFlow
+            </h2>
+            <p
+              class="text-base md:text-lg text-foreground/70 max-w-xl leading-relaxed"
+            >
+              Screen recording in, working n8n automation out &mdash; no
+              engineering knowledge required. Watch the 60-second demo.
+            </p>
+          </div>
+          <a
+            href="./project.html?p=seeflow"
+            class="group flex items-center justify-between w-max px-6 py-4 rounded-full bg-foreground text-background font-bold uppercase tracking-widest text-xs hover:bg-foreground/90 transition-colors shrink-0"
+            data-cursor-hover
+          >
+            <span>Explore Project</span>
+            <span
+              class="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center ml-4 group-hover:translate-x-1 transition-transform ease-out-strong"
+              >&#8594;</span
+            >
+          </a>
+        </div>
+
+        <div
+          class="relative rounded-[2rem] border border-white/10 bg-[#0a0a0a] overflow-hidden shadow-2xl fade-up"
+        >
+          <div
+            class="flex items-center gap-2 px-5 py-3 border-b border-white/10 bg-white/[0.03]"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+            <span
+              class="ml-3 text-[10px] font-mono uppercase tracking-widest text-foreground/40"
+              >seeflow &mdash; product demo</span
+            >
+          </div>
+          <button
+            id="seeflowPlay"
+            type="button"
+            class="group relative block w-full cursor-pointer"
+            data-cursor-hover
+            aria-label="Play SeeFlow demo"
+          >
+            <img
+              src="./assets/videos/seeflow-poster.jpg"
+              alt="SeeFlow demo preview"
+              class="w-full aspect-video object-cover"
+              loading="lazy"
+            />
+            <span
+              class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors duration-500"
+            ></span>
+            <span class="absolute inset-0 flex items-center justify-center">
+              <span
+                class="w-20 h-20 rounded-full bg-foreground/90 text-background flex items-center justify-center text-2xl pl-1 group-hover:scale-110 transition-transform duration-500"
+                >&#9654;</span
+              >
+            </span>
+          </button>
+          <video
+            id="seeflowVideo"
+            class="hidden w-full aspect-video bg-black"
+            poster="./assets/videos/seeflow-poster.jpg"
+            preload="none"
+            playsinline
+            controls
+          ></video>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">Python</span>
+          <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">React</span>
+          <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">Next.js</span>
+          <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">n8n</span>
+          <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">LLMs</span>
+          <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-accent font-bold">MCP</span>
         </div>
       </div>
     </section>
@@ -1668,6 +1772,33 @@
         <span>Built in Pakistan</span>
       </div>
     </footer>
+
+    <!-- ============ SHOWREEL LIGHTBOX ============ -->
+    <div
+      id="showreelModal"
+      class="fixed inset-0 z-[10000] hidden items-center justify-center bg-black/90 backdrop-blur-sm px-4"
+    >
+      <button
+        id="showreelClose"
+        type="button"
+        class="absolute top-6 right-6 md:top-8 md:right-8 uppercase text-xs tracking-[0.2em] font-bold text-foreground hover:text-accent transition-colors"
+        data-cursor-hover
+      >
+        Close &#10005;
+      </button>
+      <div
+        class="w-full max-w-5xl rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl"
+      >
+        <video
+          id="showreelVideo"
+          class="w-full aspect-video"
+          poster="./assets/videos/showreel-poster.jpg"
+          preload="none"
+          playsinline
+          controls
+        ></video>
+      </div>
+    </div>
 
     <script src="./script.js"></script>
   </body>
