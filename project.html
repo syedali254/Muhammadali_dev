@@ -226,33 +226,62 @@
           ],
         },
         revops: {
-          title: 'RevOps — B2B Lead Engine',
-          tag: 'B2B Lead Engine — Agents',
+          title: 'RevOps: B2B Sales Intelligence & Lead Engine',
+          tag: 'B2B Lead Engine | Full Stack AI',
           tagColor: '#f97316',
           year: '2026',
           image: './assets/projects/revops.svg',
           github: 'https://github.com/syedali254/RevOps',
           summary:
-            'A sales intelligence platform that discovers real companies from live sources, stores every fact with its source URL and timestamp as verifiable proof, and prepares personalized outreach — with a human review step before anything reaches a customer.',
+            'A full stack B2B sales intelligence platform built to run on free public data sources. Pick an industry profile in one click, and the system discovers real companies, strips out directory and listicle noise, pulls live hiring and tech stack signals, verifies facts across multiple sources, and builds cited caller briefs behind a strict human approval and dry run lock.',
           problem:
-            'Most B2B outreach is built on stale lists and guesswork. Facts about companies have no provenance, so outreach can embarrass a sales team the moment a claim is wrong or out of date.',
+            'Most B2B prospecting relies on stale CSV lists, expensive enrichment credits, and unverified claims. Sales reps waste hours sorting through aggregator directories or calling prospects with outdated context, while automated tools risk emailing bad records with zero audit trail.',
+          chips: [
+            'LangGraph',
+            'Python',
+            'FastAPI',
+            'Groq Multi-Model',
+            'SQLite WAL',
+            'Server-Sent Events',
+            '5-ATS APIs',
+            'DNS & RDAP',
+            'React',
+            'TypeScript',
+          ],
           what: [
-            'Discovers real companies from live sources: Hacker News, RemoteOK, Tavily, and Exa.',
-            'Stores every fact with its source URL and timestamp — every claim is verifiable proof, not a hallucination.',
-            'Builds a research profile on each company and decision maker, then prepares personalized outreach.',
-            'LangGraph workflow with human-in-the-loop review: uncertain records route to manual approval before any outreach is sent.',
-            'React + TypeScript dashboard with live workflow runs, evidence records, and connector health.',
+            '<strong>Multi-source discovery with entity hygiene:</strong> Pulls real companies from Y Combinator\'s open dataset, Wikidata SPARQL, Remotive, Arbeitnow, RemoteOK, Tavily, and Exa, then normalizes root domains and filters out 150+ listicle, directory, and aggregator domains before anything enters the database.',
+            '<strong>Live buying signals at zero data cost:</strong> Runs a robots.txt compliant website crawler, local DNS/MX/SPF/DMARC and RDAP lookups for email and tool fingerprinting, live job board checks across 5 ATS platforms (Greenhouse, Lever, Ashby, Workable, SmartRecruiters), Google News RSS, GLEIF LEI, and SEC EDGAR, all backed by SQLite TTL caching and per-provider rate limits.',
+            '<strong>Two-source verification and honest scoring:</strong> Stores every retrieved fact with its provider, URL, and timestamp. Facts only turn verified when two independent sources agree. Conflicting values are sent to a human review queue, and Target Fit, Evidence Confidence, and Safety Status are scored separately so uncertain data never looks qualified.',
+            '<strong>Grounded multi-model AI briefs and drafts:</strong> Routes prompts across isolated free-tier Groq models with SQLite prompt caching, automatic rate-limit and dead-model failover, and a deterministic fallback. Generates executive research profiles and 4-channel drafts (email, LinkedIn, phone script, website form) where every claim links to real database source IDs.',
+            '<strong>Real-time SaaS workbench and safety gates:</strong> Built in React and TypeScript with a product landing page, 1-click industry presets, live SSE pipeline streaming with pause and resume, a slide-over lead preview drawer, a tabbed Caller Cockpit with live prospect local time, a conflict resolver, global Do Not Contact suppression, a 90% accuracy audit view, CSV export, and a backend-enforced dry run guard that blocks all real sends.',
           ],
           stack: [
-            { group: 'Agents', items: 'LangGraph stateful workflow, human-in-the-loop routing' },
-            { group: 'Backend', items: 'Python, FastAPI' },
-            { group: 'Data sources', items: 'Hacker News, RemoteOK, Tavily, Exa' },
-            { group: 'Frontend', items: 'React, TypeScript' },
+            {
+              group: 'Workflow & AI',
+              items:
+                'LangGraph stateful workflow, token-aware Groq multi-model router, SQLite prompt caching, deterministic fallback',
+            },
+            {
+              group: 'Backend',
+              items:
+                'Python, FastAPI, SQLAlchemy, SQLite (WAL mode), Server-Sent Events (SSE), dnspython, phonenumbers',
+            },
+            {
+              group: 'Data Sources',
+              items:
+                'YC Open Dataset, Wikidata SPARQL, Greenhouse, Lever, Ashby, Workable, SmartRecruiters, DNS/RDAP, Google News RSS, GLEIF LEI, SEC EDGAR, Remotive, Arbeitnow, RemoteOK, Tavily, Exa',
+            },
+            {
+              group: 'Frontend',
+              items: 'React 19, TypeScript, Tailwind CSS v4, Vite, Vitest (31 tests), pytest (92 tests)',
+            },
           ],
           highlights: [
-            'Every stored fact carries a source URL and timestamp.',
-            'Uncertain records are escalated to humans automatically.',
-            'Live dashboard for runs, evidence, and connector health.',
+            'Runs end to end on free public sources with SQLite TTL caching and a 150+ aggregator domain blocklist.',
+            'Every fact stores its source URL and timestamp, requiring two independent sources to mark verified and routing conflicts to human review.',
+            'Token-aware Groq router rotates across isolated free-tier model buckets and binds every AI draft to verified database source IDs.',
+            'Live SSE Lead Explorer, slide-over account inspector, Caller Cockpit with local prospect clock, global DNC suppression, and hard backend dry run protection.',
+            'Verified with 123 automated tests (92 backend pytest suites and 31 frontend Vitest tests).',
           ],
         },
         'smart-recruiter': {
@@ -503,8 +532,10 @@
           p.tagColor + '22'
         );
 
-        document.getElementById('pChips').innerHTML = p.stack
-          .flatMap((s) => s.items.split(',').map((i) => i.trim()))
+        const chipList =
+          p.chips ||
+          p.stack.flatMap((s) => s.items.split(',').map((i) => i.trim()));
+        document.getElementById('pChips').innerHTML = chipList
           .map(
             (i) =>
               '<span class="cap-tag">' + i.replace(/</g, '&lt;') + '</span>'
