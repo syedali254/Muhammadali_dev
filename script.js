@@ -194,15 +194,16 @@ document.querySelectorAll('[data-roll]').forEach((link) => {
   link.textContent = '';
   link.setAttribute('aria-label', text);
   [...text].forEach((ch) => {
+    const glyph = ch === ' ' ? '\u00A0' : ch;
     const outer = document.createElement('span');
     outer.className = 'rolling-char';
     outer.setAttribute('aria-hidden', 'true');
     const a = document.createElement('span');
     a.className = 'rolling-char-face';
-    a.textContent = ch;
+    a.textContent = glyph;
     const b = document.createElement('span');
     b.className = 'rolling-char-face dup';
-    b.textContent = ch;
+    b.textContent = glyph;
     outer.appendChild(a);
     outer.appendChild(b);
     link.appendChild(outer);
@@ -340,12 +341,57 @@ document.getElementById('year') && (document.getElementById('year').textContent 
 
 
 
+/* ================= motion: project cards + scroll progress ================= */
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isStatic = location.search.indexOf('static') !== -1;
+
+  const cards = document.querySelectorAll('.stack-card');
+  if (cards.length && !reduce && !isStatic && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-motion');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    cards.forEach((c) => io.observe(c));
+  }
+
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    ticking = false;
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  update();
+})();
+
 /* ================= static preview mode (?static=1) ================= */
 if (location.search.indexOf('static') !== -1) {
   document.documentElement.classList.add('static-preview');
   setTimeout(() => {
     document
-      .querySelectorAll('.fade-up, .word, .char-line')
+      .querySelectorAll('.fade-up, .word, .char-line, .stack-card')
       .forEach((el) => el.classList.add('in-view'));
     const t = document.getElementById('typedText');
     if (t) t.textContent = 'Applied AI';

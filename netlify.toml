@@ -6,6 +6,11 @@
 [build.environment]
   NODE_VERSION = "20"
 
+[[redirects]]
+  from = "/project"
+  to = "/project.html"
+  status = 200
+
 [[headers]]
   for = "/assets/resume.pdf"
   [headers.values]

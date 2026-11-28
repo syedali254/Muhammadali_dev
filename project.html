@@ -16,6 +16,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('motion');
+    </script>
   </head>
   <body class="font-body">
     <!-- ============ TOP BAR ============ -->
@@ -40,7 +44,7 @@
     <!-- ============ PROJECT HERO ============ -->
     <header class="w-full px-6 pt-40 pb-16 relative overflow-hidden">
       <div
-        class="absolute inset-0 pointer-events-none"
+        class="absolute inset-0 pointer-events-none hero-glow"
         style="
           background: radial-gradient(
             ellipse at 50% 0%,
@@ -50,7 +54,7 @@
         "
       ></div>
       <div class="max-w-6xl mx-auto relative z-10 flex flex-col gap-6">
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4 reveal" style="--d: 0.05s">
           <span
             id="pTag"
             class="text-xs font-bold tracking-[0.2em] uppercase"
@@ -62,14 +66,16 @@
         </div>
         <h1
           id="pTitle"
-          class="text-4xl md:text-6xl lg:text-7xl font-display font-bold uppercase tracking-tighter leading-[0.95]"
+          class="text-4xl md:text-6xl lg:text-7xl font-display font-bold uppercase tracking-tighter leading-[0.95] reveal"
+          style="--d: 0.15s"
         ></h1>
         <p
           id="pSummary"
-          class="text-base md:text-xl text-foreground/75 leading-relaxed max-w-3xl mt-2"
+          class="text-base md:text-xl text-foreground/75 leading-relaxed max-w-3xl mt-2 reveal"
+          style="--d: 0.28s"
         ></p>
         <div id="pChips" class="flex flex-wrap gap-2 mt-2"></div>
-        <div class="flex flex-wrap items-center gap-4 mt-6">
+        <div id="pLinks" class="flex flex-wrap items-center gap-4 mt-6 reveal" style="--d: 0.45s">
           <a
             id="pGithub"
             href="https://github.com/syedali254"
@@ -97,7 +103,8 @@
     <!-- ============ BANNER ============ -->
     <section class="w-full px-6 pb-8">
       <div
-        class="max-w-6xl mx-auto rounded-[2rem] overflow-hidden border border-white/10 bg-[#0a0a0a]"
+        class="max-w-6xl mx-auto rounded-[2rem] overflow-hidden border border-white/10 bg-[#0a0a0a] reveal reveal-scale"
+        style="--d: 0.55s"
       >
         <img
           id="pImage"
@@ -112,7 +119,7 @@
     <section class="w-full px-6 py-20">
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
         <!-- problem -->
-        <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="lg:col-span-5 flex flex-col gap-5 reveal">
           <h2
             class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
           >
@@ -125,7 +132,7 @@
         </div>
 
         <!-- what it does -->
-        <div class="lg:col-span-7 flex flex-col gap-5">
+        <div class="lg:col-span-7 flex flex-col gap-5 reveal" style="--d: 0.12s">
           <h2
             class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
           >
@@ -137,7 +144,7 @@
 
       <!-- stack + highlights -->
       <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 mt-24">
-        <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="lg:col-span-5 flex flex-col gap-6 reveal">
           <h2
             class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
           >
@@ -145,7 +152,7 @@
           </h2>
           <div id="pStack" class="flex flex-col gap-5"></div>
         </div>
-        <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="lg:col-span-7 flex flex-col gap-6 reveal" style="--d: 0.12s">
           <h2
             class="text-sm font-bold tracking-[0.2em] uppercase text-accent"
           >
@@ -155,8 +162,19 @@
         </div>
       </div>
 
+      <!-- published checkpoints (only for projects that define `models`) -->
+      <div id="pModelsWrap" class="max-w-6xl mx-auto mt-24 hidden reveal">
+        <h2 class="text-sm font-bold tracking-[0.2em] uppercase text-accent">
+          Published Checkpoints
+        </h2>
+        <div
+          id="pModels"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6"
+        ></div>
+      </div>
+
       <!-- cta -->
-      <div class="max-w-6xl mx-auto mt-24 pt-10 border-t border-white/10">
+      <div class="max-w-6xl mx-auto mt-24 pt-10 border-t border-white/10 reveal">
         <p
           class="text-3xl md:text-5xl font-display font-bold uppercase tracking-tighter"
         >
@@ -282,6 +300,106 @@
             'Token-aware Groq router rotates across isolated free-tier model buckets and binds every AI draft to verified database source IDs.',
             'Live SSE Lead Explorer, slide-over account inspector, Caller Cockpit with local prospect clock, global DNC suppression, and hard backend dry run protection.',
             'Verified with 123 automated tests (92 backend pytest suites and 31 frontend Vitest tests).',
+          ],
+        },
+        'memo-lite': {
+          title: 'MeMo-Lite: Parametric Memory as an Alternative to RAG',
+          tag: 'LLM Fine-Tuning · Research Replication',
+          tagColor: '#14b8a6',
+          year: '2026',
+          image: './assets/projects/memo-lite.svg',
+          github: 'https://github.com/syedali254/MeMo',
+          extraLinks: [
+            {
+              label: 'Read Blog Post',
+              url: 'https://muhammadali-2.hashnode.dev/trying-an-alternative-to-rag-on-a-laptop-with-no-gpu-what-i-learned-building-a-small-version-of-memo',
+            },
+            {
+              label: 'HF Dataset (1.2k QA)',
+              url: 'https://huggingface.co/datasets/Muhammadali-254/memo-lite-nimbusforge-qa',
+            },
+            {
+              label: 'Best Model (1.5B)',
+              url: 'https://huggingface.co/Muhammadali-254/memo-lite-qwen2.5-1.5b-distractors',
+            },
+            {
+              label: 'All 4 HF Models',
+              url: 'https://huggingface.co/Muhammadali-254',
+            },
+          ],
+          summary:
+            'A $0 end-to-end replication of the NUS / MIT CSAIL MeMo paper (arXiv:2605.15156) built on a no-GPU laptop. Synthesized 1,200+ Reflection-QA pairs via Groq, fine-tuned 4 Qwen2.5 models on free Colab T4 into local GGUF weights, and achieved 91.7% overall accuracy (75% multi-hop) with zero vector database, outperforming Dense-RAG (50%) and BM25 (79.2%).',
+          problem:
+            'Standard RAG struggles on multi-hop questions spanning multiple documents and adds vector-store noise and latency. The MeMo paper proposed baking knowledge directly into model weights as parametric memory, but reproducing it normally requires expensive GPU clusters and paid APIs.',
+          chips: [
+            'PyTorch',
+            'Unsloth',
+            'Transformers v5',
+            'TRL',
+            'PEFT / LoRA',
+            'Qwen2.5',
+            'GGUF Q4_K_M',
+            'Groq',
+            'Ollama',
+            'FastEmbed',
+            'BM25',
+            'Streamlit',
+            'Hugging Face Hub',
+          ],
+          what: [
+            'Authored a zero-prior-knowledge fictional robotics company corpus (10 internal Markdown docs plus 3 rival competitor distractor docs with 6 deliberate 2-to-3-hop cross-document chains) so benchmarks have zero pretraining leakage.',
+            'Implemented all 5 MeMo Reflection-QA synthesis stages (dual-pass extraction, consolidation, source verification, entity surfacing, and cross-document chaining) using a SHA-256 disk-cached 3-model Groq router with rate-limit failover, publishing 1,200+ QA pairs across 3 splits on Hugging Face Hub.',
+            'Fine-tuned 4 Qwen2.5 memory models in a single Colab Free T4 notebook using Unsloth, Transformers v5, TRL, and PEFT with assistant-only loss masking (three 1.5B LoRA r=64 runs plus one 0.5B Full Fine-Tuning run), exported to Q4_K_M GGUF for local Ollama CPU inference, and published weights and loss logs to Hugging Face.',
+            'Built a stateless 3-stage Executive querying protocol (Grounding, Entity Identification, Answer Synthesis) and benchmarked 11 configurations against Dense-RAG (BGE-Small) and BM25 using an automated leakage checker and LLM-as-a-Judge.',
+            'Empirically discovered a sharp Epoch-3 validation loss minimum (val_loss 0.72) and distractor regularization lifting accuracy to 91.7% overall and 75% multi-hop (vs 50% / 0% Dense-RAG and 79.2% / 37.5% BM25), shipped with an interactive Streamlit side-by-side demo and a Hashnode writeup.',
+          ],
+          stack: [
+            {
+              group: 'Fine-Tuning & ML',
+              items:
+                'PyTorch, Unsloth, Transformers v5, TRL, PEFT (LoRA r=64, Full FT), Qwen2.5 (1.5B & 0.5B), GGUF Q4_K_M',
+            },
+            {
+              group: 'Synthesis & Agents',
+              items:
+                '5-Stage Reflection-QA Pipeline, 3-Stage Executive Protocol, Groq Multi-Model Router, SHA-256 Caching',
+            },
+            {
+              group: 'Inference & Baselines',
+              items: 'Ollama (Local CPU), FastEmbed ONNX (BGE-Small), BM25 (rank-bm25)',
+            },
+            {
+              group: 'Eval & Publishing',
+              items:
+                'LLM-as-a-Judge, Leakage Auditor, Streamlit, Matplotlib, Hugging Face Hub, Hashnode',
+            },
+          ],
+          highlights: [
+            '91.7% overall and 75% multi-hop accuracy with zero vector DB vs 50% / 0% for Dense-RAG and 79.2% / 37.5% for BM25.',
+            'Built end to end for $0 on a no-GPU laptop: Groq free tier + Colab Free T4 + Hugging Face Hub + local Ollama CPU.',
+            'Published 4 quantized GGUF checkpoints (1.5B Distractors, 1.5B Full, 1.5B No-XDoc, 0.5B Full-FT), 1,200+ QA dataset splits, Streamlit demo, and Hashnode blog.',
+          ],
+          models: [
+            {
+              name: '1.5B Distractors',
+              note: 'Best model · 91.7%',
+              url: 'https://huggingface.co/Muhammadali-254/memo-lite-qwen2.5-1.5b-distractors',
+            },
+            {
+              name: '1.5B Full 5-Stage',
+              note: 'LoRA r=64',
+              url: 'https://huggingface.co/Muhammadali-254/memo-lite-qwen2.5-1.5b-full',
+            },
+            {
+              name: '1.5B No-CrossDoc',
+              note: 'Ablation',
+              url: 'https://huggingface.co/Muhammadali-254/memo-lite-qwen2.5-1.5b-no-xdoc',
+            },
+            {
+              name: '0.5B Full Fine-Tuning',
+              note: 'Full FT',
+              url: 'https://huggingface.co/Muhammadali-254/memo-lite-qwen2.5-0.5b-fullft',
+            },
           ],
         },
         'smart-recruiter': {
@@ -512,6 +630,36 @@
         document.getElementById('pProblem').textContent = p.problem;
         document.getElementById('pGithub').href = p.github;
 
+        // Optional extra links (blog, datasets, models...) rendered as pills
+        // right after the GitHub button. Projects without `extraLinks` are
+        // unaffected.
+        if (Array.isArray(p.extraLinks) && p.extraLinks.length) {
+          let anchor = document.getElementById('pGithub');
+          p.extraLinks.forEach((l) => {
+            if (!l || !l.url || !l.label) return;
+            const a = document.createElement('a');
+            a.href = l.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className =
+              'link-pill group flex items-center px-6 py-4 rounded-full border border-foreground/20 font-bold uppercase tracking-widest text-xs';
+            a.setAttribute('data-cursor-hover', '');
+            const label = document.createElement('span');
+            label.textContent = l.label;
+            const icon = document.createElement('span');
+            icon.className =
+              'link-pill-icon ml-3 transition-transform duration-300';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.innerHTML = '&#8599;';
+            a.append(label, icon);
+            anchor.insertAdjacentElement('afterend', a);
+            anchor = a;
+          });
+          document
+            .getElementById('pLinks')
+            .style.setProperty('--pill-color', p.tagColor);
+        }
+
         const banner = document.getElementById('pImage');
         if (p.video) {
           const v = document.createElement('video');
@@ -531,21 +679,28 @@
           '--p-glow',
           p.tagColor + '22'
         );
+        document.documentElement.style.setProperty('--p-color', p.tagColor);
 
         const chipList =
           p.chips ||
           p.stack.flatMap((s) => s.items.split(',').map((i) => i.trim()));
         document.getElementById('pChips').innerHTML = chipList
           .map(
-            (i) =>
-              '<span class="cap-tag">' + i.replace(/</g, '&lt;') + '</span>'
+            (i, n) =>
+              '<span class="cap-tag chip-pop" style="--d:' +
+              (0.35 + Math.min(n, 14) * 0.035).toFixed(3) +
+              's">' +
+              i.replace(/</g, '&lt;') +
+              '</span>'
           )
           .join('');
 
         document.getElementById('pWhat').innerHTML = p.what
           .map(
-            (item) =>
-              '<li class="flex gap-3 text-foreground/75 leading-relaxed"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background:' +
+            (item, n) =>
+              '<li class="flex gap-3 text-foreground/75 leading-relaxed reveal" style="--d:' +
+              (n * 0.08).toFixed(2) +
+              's"><span class="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style="background:' +
               p.tagColor +
               '"></span><span>' +
               item +
@@ -555,8 +710,10 @@
 
         document.getElementById('pStack').innerHTML = p.stack
           .map(
-            (s) =>
-              '<div class="rounded-2xl bg-white/5 border border-white/10 p-5"><div class="text-[10px] font-mono uppercase tracking-widest text-foreground/50 mb-2">' +
+            (s, n) =>
+              '<div class="lift-card rounded-2xl bg-white/5 border border-white/10 p-5 reveal" style="--d:' +
+              (n * 0.08).toFixed(2) +
+              's"><div class="text-[10px] font-mono uppercase tracking-widest text-foreground/50 mb-2">' +
               s.group +
               '</div><div class="text-foreground/80 font-medium text-sm leading-relaxed">' +
               s.items +
@@ -566,8 +723,10 @@
 
         document.getElementById('pHighlights').innerHTML = p.highlights
           .map(
-            (item) =>
-              '<li class="flex gap-3 items-start rounded-2xl bg-white/5 border border-white/10 p-5"><span class="font-display font-bold" style="color:' +
+            (item, n) =>
+              '<li class="lift-card flex gap-3 items-start rounded-2xl bg-white/5 border border-white/10 p-5 reveal" style="--d:' +
+              (n * 0.08).toFixed(2) +
+              's"><span class="font-display font-bold" style="color:' +
               p.tagColor +
               '">&#10003;</span><span class="text-foreground/80 leading-relaxed">' +
               item +
@@ -575,8 +734,84 @@
           )
           .join('');
 
+        // Optional published checkpoints grid
+        if (Array.isArray(p.models) && p.models.length) {
+          const esc = (s) =>
+            String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+          document.getElementById('pModels').innerHTML = p.models
+            .map(
+              (m, n) =>
+                '<a href="' +
+                esc(m.url) +
+                '" target="_blank" rel="noopener noreferrer" data-cursor-hover class="lift-card group flex flex-col justify-between gap-6 rounded-2xl bg-white/5 border border-white/10 p-5 reveal" style="--d:' +
+                (n * 0.08).toFixed(2) +
+                's"><div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-foreground/50"><span>' +
+                esc(m.note || 'Checkpoint') +
+                '</span><span class="link-pill-icon transition-transform duration-300" aria-hidden="true">&#8599;</span></div><div class="font-display font-bold uppercase tracking-tight text-lg leading-tight">' +
+                esc(m.name) +
+                '</div><div class="text-[10px] font-mono uppercase tracking-widest" style="color:' +
+                p.tagColor +
+                '">Hugging Face &middot; GGUF</div></a>'
+            )
+            .join('');
+          document.getElementById('pModelsWrap').classList.remove('hidden');
+        }
+
         document.getElementById('pCopyrightYear').textContent =
           new Date().getFullYear();
+      })();
+
+      /* ================= motion: reveals + scroll progress ================= */
+      (function () {
+        const root = document.documentElement;
+        const items = document.querySelectorAll('.reveal');
+        const showAll = () =>
+          items.forEach((el) => el.classList.add('in-view'));
+
+        if (!root.classList.contains('motion') || !('IntersectionObserver' in window)) {
+          showAll();
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add('in-view');
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+          );
+          items.forEach((el) => io.observe(el));
+          // safety net: never leave content hidden if an observer misfires
+          setTimeout(() => {
+            items.forEach((el) => {
+              if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in-view');
+            });
+          }, 2500);
+        }
+
+        const bar = document.createElement('div');
+        bar.className = 'scroll-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+        let ticking = false;
+        const update = () => {
+          const max = document.documentElement.scrollHeight - innerHeight;
+          bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+          ticking = false;
+        };
+        addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          },
+          { passive: true }
+        );
+        update();
       })();
     </script>
   </body>

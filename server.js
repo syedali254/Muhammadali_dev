@@ -18,6 +18,7 @@ http
   .createServer((req, res) => {
     let file = decodeURIComponent(req.url.split('?')[0]);
     if (file === '/') file = '/index.html';
+    else if (file === '/project') file = '/project.html';
     const full = path.join(process.cwd(), file);
     fs.readFile(full, (err, data) => {
       if (err) {

@@ -457,6 +457,40 @@
         </div>
 
         <!-- 03 -->
+        <div class="stack-card" style="--project-border:#14b8a6;--project-glow:#14b8a6">
+          <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
+            <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
+              <div class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-5 transition-opacity duration-700 z-0 bg-[radial-gradient(circle_at_center,var(--project-glow)_0%,transparent_60%)]"></div>
+              <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
+                <img alt="MeMo-Lite Parametric Memory vs RAG" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/memo-lite.svg" />
+                <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">03</div>
+              </div>
+              <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-8 lg:p-9 relative z-20">
+                <div class="flex flex-col gap-3">
+                  <span class="text-xs font-bold tracking-[0.2em] uppercase transition-colors duration-500" style="color:#14b8a6">LLM Fine-Tuning &middot; Research &middot; 2026</span>
+                  <h3 class="text-[clamp(1.75rem,6vw,2.5rem)] md:text-4xl lg:text-[2.6rem] font-display font-bold uppercase tracking-tighter leading-[0.92]">MeMo-Lite Parametric Memory</h3>
+                </div>
+                <div class="flex flex-col gap-3.5">
+                  <p class="text-sm lg:text-[15px] text-foreground/70 leading-relaxed max-w-lg hidden md:block">Built a $0 lightweight replication of the NUS / MIT CSAIL MeMo paper on a no-GPU laptop. Fine-tuned 4 Qwen2.5 models into local GGUF memory weights that hit 91.7% accuracy (75% multi-hop) with zero vector database, beating Dense-RAG (50%) and BM25 (79.2%).</p>
+                  <a class="md:hidden flex items-center justify-between group/btn w-max px-5 py-2.5 rounded-full bg-foreground text-background font-bold uppercase tracking-widest text-[10px] mt-2" data-cursor-hover href="./project.html?p=memo-lite"><span>Explore Project</span><span class="w-7 h-7 rounded-full bg-background/10 flex items-center justify-center ml-3 group-hover/btn:translate-x-1 transition-transform ease-out-strong text-[10px]">&#8594;</span></a>
+                  <div class="hidden md:flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">PyTorch</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">Unsloth / LoRA</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">Qwen2.5</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">Ollama</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-accent font-bold">+3 more</span>
+                  </div>
+                  <div class="hidden md:block">
+                    <a class="mt-1 flex items-center justify-between group/btn w-full md:w-max px-6 py-3.5 rounded-full bg-foreground text-background font-bold uppercase tracking-widest text-xs hover:bg-foreground/90 transition-colors" data-cursor-hover href="./project.html?p=memo-lite"><span>Explore Project</span><span class="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center ml-4 group-hover/btn:translate-x-1 transition-transform ease-out-strong">&#8594;</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 -->
         <div class="stack-card" style="--project-border:#ec4899;--project-glow:#ec4899">
           <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
             <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
@@ -464,7 +498,7 @@
               <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
                 <img alt="Smart Recruiter Voice AI Interview Platform" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/smart-recruiter.svg" />
                 <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">03</div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">04</div>
               </div>
               <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-10 relative z-20">
                 <div class="flex flex-col gap-4">
@@ -490,7 +524,7 @@
           </div>
         </div>
 
-        <!-- 04 -->
+        <!-- 05 -->
         <div class="stack-card" style="--project-border:#3b82f6;--project-glow:#3b82f6">
           <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
             <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
@@ -498,7 +532,7 @@
               <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
                 <img alt="Multi-Agent Clinical Triage & Monitoring System" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/clinical-triage.svg" />
                 <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">04</div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">05</div>
               </div>
               <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-10 relative z-20">
                 <div class="flex flex-col gap-4">
@@ -523,7 +557,7 @@
           </div>
         </div>
 
-        <!-- 05 -->
+        <!-- 06 -->
         <div class="stack-card" style="--project-border:#dc2626;--project-glow:#dc2626">
           <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
             <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
@@ -531,7 +565,7 @@
               <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
                 <img alt="Multimodal Pneumonia Assessment System" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/pneumonia.svg" />
                 <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">05</div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">06</div>
               </div>
               <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-10 relative z-20">
                 <div class="flex flex-col gap-4">
@@ -556,7 +590,7 @@
           </div>
         </div>
 
-        <!-- 06 -->
+        <!-- 07 -->
         <div class="stack-card" style="--project-border:#06b6d4;--project-glow:#06b6d4">
           <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
             <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
@@ -564,7 +598,7 @@
               <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
                 <img alt="DecisionOps Confidence-Routed AI Decision Pipeline" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/decision-ops.svg" />
                 <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">06</div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">07</div>
               </div>
               <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-10 relative z-20">
                 <div class="flex flex-col gap-4">
@@ -589,7 +623,7 @@
           </div>
         </div>
 
-        <!-- 07 -->
+        <!-- 08 -->
         <div class="stack-card" style="--project-border:#6366f1;--project-glow:#6366f1">
           <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
             <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
@@ -597,7 +631,7 @@
               <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
                 <img alt="Linux Kernel Module execve Hook" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/kernel-module.svg" />
                 <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">07</div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">08</div>
               </div>
               <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-10 relative z-20">
                 <div class="flex flex-col gap-4">
@@ -622,7 +656,7 @@
           </div>
         </div>
 
-        <!-- 08 -->
+        <!-- 09 -->
         <div class="stack-card" style="--project-border:#22c55e;--project-glow:#22c55e">
           <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
             <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
@@ -630,7 +664,7 @@
               <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
                 <img alt="AeroCheck Easypaisa Fake Screenshot Detector" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/aerocheck.svg" />
                 <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">08</div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">09</div>
               </div>
               <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-10 relative z-20">
                 <div class="flex flex-col gap-4">
@@ -654,7 +688,7 @@
           </div>
         </div>
 
-        <!-- 09 -->
+        <!-- 10 -->
         <div class="stack-card" style="--project-border:#a855f7;--project-glow:#a855f7">
           <div class="w-full max-w-6xl min-h-[420px] md:min-h-[480px] lg:aspect-[21/9] bg-white/5 p-2 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-md transition-colors duration-500 hover:border-[var(--project-border)]/40 group">
             <div class="w-full h-full min-h-[inherit] bg-[#0a0a0a] rounded-[calc(2rem-8px)] relative overflow-hidden flex flex-col md:flex-row shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]">
@@ -662,7 +696,7 @@
               <div class="w-full md:w-1/2 h-[200px] md:h-full relative overflow-hidden bg-foreground/5 z-10">
                 <img alt="Sentix.AI Multi-Agent Sentiment Pipeline" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out-strong" src="./assets/projects/sentix.svg" />
                 <div class="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">09</div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/20 font-display text-8xl font-bold uppercase mix-blend-overlay drop-shadow-xl z-10 pointer-events-none">10</div>
               </div>
               <div class="w-full md:w-1/2 flex-1 flex flex-col justify-between p-6 md:p-10 relative z-20">
                 <div class="flex flex-col gap-4">
@@ -1803,6 +1837,7 @@
             >
             <div class="flex flex-col gap-3 text-lg font-medium">
               <a href="https://github.com/syedali254" target="_blank" rel="noopener noreferrer" class="rolling-link-wrapper w-max hover:text-accent transition-colors duration-300" data-roll data-cursor-hover>GitHub</a>
+              <a href="https://huggingface.co/Muhammadali-254" target="_blank" rel="noopener noreferrer" class="rolling-link-wrapper w-max hover:text-accent transition-colors duration-300" data-roll data-cursor-hover>Hugging Face</a>
               <a href="https://linkedin.com/in/muhammad-ali-ai-dev" target="_blank" rel="noopener noreferrer" class="rolling-link-wrapper w-max hover:text-accent transition-colors duration-300" data-roll data-cursor-hover>LinkedIn</a>
               <a href="mailto:p230556@pwr.nu.edu.pk" class="rolling-link-wrapper w-max hover:text-accent transition-colors duration-300" data-roll data-cursor-hover>Email</a>
               <a href="https://wa.me/923170095943" target="_blank" rel="noopener noreferrer" class="rolling-link-wrapper w-max hover:text-accent transition-colors duration-300" data-roll data-cursor-hover>WhatsApp</a>
