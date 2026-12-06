@@ -285,9 +285,11 @@
       </div>
     </section>
 
-    <!-- ============ FLAGSHIP BUILD ============ -->
+    <!-- ============ FLAGSHIP BUILDS ============ -->
     <section id="flagship" class="w-full bg-background relative z-20 pt-24 px-6">
-      <div class="max-w-6xl mx-auto flex flex-col gap-10">
+      <div class="max-w-6xl mx-auto flex flex-col gap-16">
+        <!-- SeeFlow -->
+        <div class="flex flex-col gap-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div class="flex flex-col gap-4 fade-up">
             <span
@@ -373,6 +375,101 @@
           <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">n8n</span>
           <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">LLMs</span>
           <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-accent font-bold">MCP</span>
+        </div>
+        </div>
+
+        <div class="h-px w-full bg-white/10"></div>
+
+        <!-- RevOps -->
+        <div class="flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div class="flex flex-col gap-4 fade-up">
+              <span
+                class="text-accent text-xs font-bold tracking-[0.2em] uppercase"
+                >Flagship Build &middot; Full Stack AI</span
+              >
+              <h2
+                class="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter leading-[0.95]"
+              >
+                RevOps
+              </h2>
+              <p
+                class="text-base md:text-lg text-foreground/70 max-w-xl leading-relaxed"
+              >
+                Zero paid data APIs. Live public signals, two-source fact
+                verification, and cited caller briefs behind a hard dry run
+                lock. Watch the 38-second demo.
+              </p>
+            </div>
+            <a
+              href="./project.html?p=revops"
+              class="group flex items-center justify-between w-max px-6 py-4 rounded-full bg-foreground text-background font-bold uppercase tracking-widest text-xs hover:bg-foreground/90 transition-colors shrink-0"
+              data-cursor-hover
+            >
+              <span>Explore Project</span>
+              <span
+                class="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center ml-4 group-hover:translate-x-1 transition-transform ease-out-strong"
+                >&#8594;</span
+              >
+            </a>
+          </div>
+
+          <div
+            class="relative rounded-[2rem] border border-white/10 bg-[#0a0a0a] overflow-hidden shadow-2xl fade-up"
+          >
+            <div
+              class="flex items-center gap-2 px-5 py-3 border-b border-white/10 bg-white/[0.03]"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></span>
+              <span
+                class="ml-3 text-[10px] font-mono uppercase tracking-widest text-foreground/40"
+                >revops &mdash; product demo</span
+              >
+            </div>
+            <button
+              id="revopsPlay"
+              type="button"
+              class="group relative block w-full cursor-pointer"
+              data-cursor-hover
+              aria-label="Play RevOps demo"
+            >
+              <img
+                src="./assets/videos/revops-poster.jpg"
+                alt="RevOps demo preview"
+                class="w-full aspect-video object-cover"
+                loading="lazy"
+              />
+              <span
+                class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors duration-500"
+              ></span>
+              <span class="absolute inset-0 flex items-center justify-center">
+                <span
+                  class="w-20 h-20 rounded-full bg-foreground/90 text-background flex items-center justify-center text-2xl pl-1 group-hover:scale-110 transition-transform duration-500"
+                  >&#9654;</span
+                >
+              </span>
+            </button>
+            <video
+              id="revopsVideo"
+              class="hidden w-full aspect-video bg-black"
+              poster="./assets/videos/revops-poster.jpg"
+              preload="none"
+              playsinline
+              controls
+            ></video>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">LangGraph</span>
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">Python</span>
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">FastAPI</span>
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">Groq Multi-Model</span>
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">SQLite WAL</span>
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-foreground/80">React</span>
+            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] uppercase tracking-widest text-accent font-bold">TypeScript</span>
+          </div>
         </div>
       </div>
     </section>

@@ -288,21 +288,23 @@ document.querySelectorAll('[data-chips]').forEach((wrap) => {
 /* ================= year ================= */
 document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
 
-/* ================= lazy video: SeeFlow flagship ================= */
-(function () {
-  const btn = document.getElementById('seeflowPlay');
-  const video = document.getElementById('seeflowVideo');
+/* ================= lazy video: flagship builds ================= */
+function setupFlagshipVideo(btnId, videoId, src) {
+  const btn = document.getElementById(btnId);
+  const video = document.getElementById(videoId);
   if (!btn || !video) return;
   btn.addEventListener('click', () => {
     if (!video.src) {
-      video.src = './assets/videos/seeflow-demo.mp4';
+      video.src = src;
       video.load();
     }
     btn.classList.add('hidden');
     video.classList.remove('hidden');
     video.play().catch(() => {});
   });
-})();
+}
+setupFlagshipVideo('seeflowPlay', 'seeflowVideo', './assets/videos/seeflow-demo.mp4');
+setupFlagshipVideo('revopsPlay', 'revopsVideo', './assets/videos/revops-demo.mp4');
 
 /* ================= showreel lightbox ================= */
 (function () {
