@@ -91,6 +91,13 @@
             >
           </a>
           <a
+            id="pDemoLink"
+            href="#projectVideo"
+            class="hidden px-8 py-4 rounded-full border border-foreground/20 font-bold uppercase tracking-widest text-xs hover:border-foreground transition-colors"
+            data-cursor-hover
+            >&#9654; Watch Demo</a
+          >
+          <a
             href="./index.html#works"
             class="px-8 py-4 rounded-full border border-foreground/20 font-bold uppercase tracking-widest text-xs hover:border-foreground transition-colors"
             data-cursor-hover
@@ -220,6 +227,7 @@
           image: './assets/projects/fyp-automation.svg',
           video: './assets/videos/seeflow-demo.mp4',
           poster: './assets/videos/seeflow-poster.jpg',
+          videoLabel: 'Watch Demo (61s)',
           github: PROFILE,
           summary:
             'Upload a screen recording of a manual task and SeeFlow turns it into a working n8n automation — no engineering or n8n knowledge required. An agentic gap-finder also tells small businesses which workflows they should be automating but aren\u2019t.',
@@ -249,6 +257,9 @@
           tagColor: '#f97316',
           year: '2026',
           image: './assets/projects/revops.svg',
+          video: './assets/videos/revops-demo.mp4',
+          poster: './assets/videos/revops-poster.jpg',
+          videoLabel: 'Watch Demo (38s)',
           github: 'https://github.com/syedali254/RevOps',
           summary:
             'A full stack B2B sales intelligence platform built to run on free public data sources. Pick an industry profile in one click, and the system discovers real companies, strips out directory and listicle noise, pulls live hiring and tech stack signals, verifies facts across multiple sources, and builds cited caller briefs behind a strict human approval and dry run lock.',
@@ -663,13 +674,24 @@
         const banner = document.getElementById('pImage');
         if (p.video) {
           const v = document.createElement('video');
+          v.id = 'projectVideo';
           v.src = p.video;
           v.poster = p.poster || '';
           v.controls = true;
           v.preload = 'none';
           v.playsInline = true;
+          v.setAttribute('aria-label', p.title + ' demo');
           v.className = 'w-full aspect-video bg-black';
           banner.replaceWith(v);
+
+          const demoLink = document.getElementById('pDemoLink');
+          demoLink.textContent = '\u25B6 ' + (p.videoLabel || 'Watch Demo');
+          demoLink.classList.remove('hidden');
+          demoLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            v.play().catch(() => {});
+          });
         } else {
           banner.src = p.image;
           banner.alt = p.title;
