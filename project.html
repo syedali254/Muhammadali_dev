@@ -227,7 +227,7 @@
           image: './assets/projects/fyp-automation.svg',
           video: './assets/videos/seeflow-demo.mp4',
           poster: './assets/videos/seeflow-poster.jpg',
-          videoLabel: 'Watch Demo (61s)',
+          videoLabel: 'Watch Demo (44s)',
           github: PROFILE,
           summary:
             'Upload a screen recording of a manual task and SeeFlow turns it into a working n8n automation — no engineering or n8n knowledge required. An agentic gap-finder also tells small businesses which workflows they should be automating but aren\u2019t.',
@@ -411,6 +411,62 @@
               note: 'Full FT',
               url: 'https://huggingface.co/Muhammadali-254/memo-lite-qwen2.5-0.5b-fullft',
             },
+          ],
+        },
+        'voiceshield': {
+          title: 'VoiceShield — Proactive Defense Against AI Voice Cloning',
+          tag: 'Adversarial AI — Voice Security',
+          tagColor: '#10b981',
+          year: '2026',
+          image: './assets/projects/voiceshield.svg',
+          github: 'https://github.com/syedali254/Anti-voice-clone',
+          summary:
+            'Run your voice clip through VoiceShield before posting or sharing it online. Using adversarial evasion attacks (not simple background noise), it hides tiny, speech-masked patterns inside your audio so humans still hear your natural voice — while AI voice cloners get diverted into generating a completely different person\u2019s voice.',
+          problem:
+            'Modern zero-shot AI voice cloners only need 6–10 seconds of a public voice note, podcast, or social media clip to steal someone\u2019s voice convincingly. Deepfake detectors only react after a scam has already happened — and simply adding random noise doesn\u2019t work because modern neural cloners easily filter it out and clone you anyway.',
+          chips: [
+            'PyTorch',
+            'Adversarial Evasion Attacks (PGD + EoT)',
+            'Resemble AI Chatterbox',
+            'F5-TTS (Diffusion DiT)',
+            'Coqui XTTS-v2',
+            'OpenVoice V2',
+            'ECAPA-TDNN & Blind WavLM-SV',
+            'Gradio & FFmpeg',
+          ],
+          what: [
+            '<strong>Adversarial evasion, not random noise:</strong> Uses PyTorch gradient-based evasion attacks (Projected Gradient Descent) to calculate tiny acoustic perturbations that deliberately push your AI voiceprint toward a decoy speaker — proven side-by-side against an <strong>Equal-SNR Random Noise</strong> control at the exact same volume (~20.5 dB), where random noise still gets cloned at ~95%+ while VoiceShield breaks the clone.',
+            '<strong>Tested across 4 open-source voice cloners:</strong> Built and validated against four real cloning models spanning two major AI architectures — <strong>Resemble AI Chatterbox</strong> (VoiceEncoder + CAMPPlus), <strong>F5-TTS</strong> (Diffusion Flow-Matching DiT + differentiable Whisper alignment guard), plus offline CPU support for <strong>Coqui XTTS-v2</strong> and <strong>MyShell OpenVoice V2</strong>.',
+            '<strong>Natural to human ears &amp; compression-resistant:</strong> Masks perturbations strictly inside spoken words (keeping silent pauses completely clean) and optimizes with <strong>Expectation over Transformation (EoT)</strong> so the protection survives MP3, WhatsApp Opus, and phone re-encoding.',
+            '<strong>Independent biometric verification and clear result:</strong> Evaluates every attack using <strong>SpeechBrain ECAPA-TDNN</strong> and a completely unseen blind judge (<strong>Microsoft WavLM-SV</strong>). <strong>Conclusion:</strong> any voice passed through VoiceShield cannot be faithfully cloned by the protected models — instead of mimicking you, the cloner\u2019s identity conditioning is diverted into producing a noticeably different speaker\u2019s voice.',
+          ],
+          stack: [
+            {
+              group: 'Adversarial AI',
+              items:
+                'PyTorch, PGD Evasion Attacks, Expectation over Transformation (EoT), Speech-Envelope Masking',
+            },
+            {
+              group: '4 Tested Cloners',
+              items:
+                'Resemble AI Chatterbox, F5-TTS (Diffusion DiT + Whisper Guard), Coqui XTTS-v2, OpenVoice V2',
+            },
+            {
+              group: 'Verification & Metrics',
+              items:
+                'SpeechBrain ECAPA-TDNN, Blind Microsoft WavLM-SV, STOI Clarity, Equal-SNR Noise Control',
+            },
+            {
+              group: 'App & Infrastructure',
+              items:
+                'Gradio Web Studio, FFmpeg (MP3/Opus Stress Tests), Colab/Kaggle T4 GPU, Cloudflare Tunnel',
+            },
+          ],
+          highlights: [
+            'Tested across 4 open-source voice cloners (Chatterbox, F5-TTS, XTTS-v2, OpenVoice V2).',
+            'Proves adversarial AI \u2260 noise: equal-volume random noise still clones at ~95%+, while VoiceShield drops identity match below 20%.',
+            'Keeps human speech natural (~20.5 dB SNR, silent pauses untouched) and survives MP3/WhatsApp compression.',
+            'Any voice passed through VoiceShield is diverted away from your identity — cloners generate a different speaker instead.',
           ],
         },
         'smart-recruiter': {
